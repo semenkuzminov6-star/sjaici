@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #101010;
+            font-family: Arial, sans-serif;
+        }
+        .widget {
+            width: 300px;
+            padding: 25px;
+            background: #151515;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 25px #000;
+            color: white;
+        }
+        h2 {
+            font-size: 17px;
+            letter-spacing: 2px;
+        }
+        .price {
+            color: #4ade80;
+            font-size: 34px;
+            font-weight: bold;
+        }
+        .date {
+            color: #aaa;
+            font-size: 13px;
+        }
+        .days {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        .cost {
+            color: #60a5fa;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="widget">
+        <h2>IPHONE CALCULATOR</h2>
+        <div class="price">155 000 ₽</div>
+        <p class="date">Покупка: 24.11.2026</p>
+        <div class="days" id="days">Загрузка...</div>
+        <div class="cost" id="cost">Загрузка...</div>
+        <button onclick="updateCalculator()">ОБНОВИТЬ</button>
+    </div>
+
+    <script>
+        const PRICE = 155000;
+        // Месяцы в JavaScript нумеруются с нуля: 10 = ноябрь.
+        const PURCHASE_DATE = new Date(2026, 10, 24);
+
+        function updateCalculator() {
+            const today = new Date();
+            const todayDate = new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                today.getDate()
+            );
+
+            const difference = todayDate - PURCHASE_DATE;
+            const days = Math.floor(
+                difference / (1000 * 60 * 60 * 24)
+            );
+
+            const daysElement = document.getElementById("days");
+            const costElement = document.getElementById("cost");
+
+            if (days > 0) {
+                const dailyCost = Math.floor(PRICE / days);
+                daysElement.textContent = "Прошло дней: " + days;
+                costElement.textContent =
+                    dailyCost.toLocaleString("ru-RU") + " ₽ / день";
+            } else if (days === 0) {
+                daysElement.textContent = "Сегодня день покупки!";
+                costElement.textContent = "Расчёт начнётся завтра";
+            } else {
+                daysElement.textContent = "Покупка ещё впереди";
+                costElement.textContent = "Ожидание покупки...";
+            }
+        }
+
+        updateCalculator();
+        setInterval(updateCalculator, 60000);
+    </script>
+</body>
+</html>
